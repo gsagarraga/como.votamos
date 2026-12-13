@@ -92,3 +92,10 @@ Opciones: `escenarios`, `municipios` (Salta), `listaCompletaPorNivel` (Neuquén:
 - `og-image.png` (1200×630): vista previa al compartir en WhatsApp, redes y mensajería. Las etiquetas Open Graph y X/Twitter de `index.html` apuntan a `https://gsagarraga.github.io/como.votamos/`; si cambia la dirección, actualizar `canonical`, `og:url`, `og:image` y `twitter:image`.
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: íconos.
 - GitHub Pages: Settings → Pages → Deploy from a branch → `main` / raíz.
+
+## Mantenimiento
+
+- [Arquitectura y recorrido de los datos](ARCHITECTURE.md)
+- [Guía de cambios y pruebas](AGENTS.md)
+- [Contexto para Claude](CLAUDE.md)
+- [Historial](CHANGELOG.md) y [tareas propuestas](TODO.md)

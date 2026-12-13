@@ -1,0 +1,15 @@
+# Arquitectura · ¿Cómo votamos en Argentina?
+
+## Entrada y datos
+
+js/jurisdicciones.js define las fichas. js/portada.js y js/app.js conectan el catálogo con el simulador elegido por el fragmento de la URL.
+
+## Componentes y dependencias
+
+js/motores/ contiene partidaria.js, bup-columnas.js, bup-filas.js y bue.js. js/ficticios.js aporta la oferta. js/reglas.js reúne evaluación y mensajes. Los estilos viven en css/.
+
+## Verificación de extremo a extremo
+
+Probá voto en blanco, dos marcas de listas distintas, lista completa con marca adicional y reinicio. Contrastá el resumen con cada categoría en ambos criterios de lista completa.
+
+[Volver al proyecto](README.md)
