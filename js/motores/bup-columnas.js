@@ -62,6 +62,7 @@ window.MOTORES['bup-columnas'] = (function(){
       foto += '</div>';
       const nomina = cat.tipo === 'formula'
         ? cands.map(function(c){ return '<li><span class="bc-rol">'+c.rol+'</span>'+apellidoNombre(c.nombre)+'</li>'; }).join('')
+        : cat.tipo === 'uno' ? '<li><span class="bc-rol">'+(cat.rol || '')+'</span>'+apellidoNombre(cands[0].nombre)+'</li>'
         : cands.map(function(c, k){ return '<li><span class="bc-n">'+(k+1)+'.</span>'+apellidoNombre(c.nombre)+'</li>'; }).join('');
       const marcado = (st.marcas[cat.code] || []).indexOf(p.code) !== -1;
       if(M.estilo === 'mendoza'){
@@ -88,7 +89,7 @@ window.MOTORES['bup-columnas'] = (function(){
       return '<div class="bc-cel" style="--pc:'+p.color+'" data-cat="'+cat.code+'" data-party="'+p.code+'">'+
         '<button type="button" class="bc-box'+(marcado ? ' on' : '')+'" data-acc="marcar" data-cat="'+cat.code+'" data-party="'+p.code+'" aria-pressed="'+marcado+'" aria-label="'+cat.label+': '+p.nombre+'"'+(st.depositada ? ' disabled' : '')+'>'+(marcado ? cruz : '')+'</button>'+
         foto+
-        '<ol class="bc-nomina'+(cat.tipo === 'formula' ? ' formula' : '')+'">'+nomina+'</ol>'+
+        '<ol class="bc-nomina'+(cat.tipo === 'formula' || cat.tipo === 'uno' ? ' formula' : '')+'">'+nomina+'</ol>'+
       '</div>';
     }
 
@@ -148,7 +149,7 @@ window.MOTORES['bup-columnas'] = (function(){
         '<div class="bc-hoja">'+
           '<div class="bc-top">'+
             '<div class="bc-mesa"><span>Distrito</span><b>'+M.distrito+'</b><span>Sección 001 · Circuito 0001 · Mesa 0000</span></div>'+
-            '<div class="bc-inst">Boleta Única de Papel · Simulador</div>'+
+            '<div class="bc-inst">'+(M.instrumento || 'Boleta Única de Papel')+' · Simulador</div>'+
             '<div class="bc-elec"><b>'+E.elecciones+'</b><span>Ejercicio de práctica · no válido</span></div>'+
           '</div>'+
           '<div class="bc-grid">'+g+'</div>'+
@@ -199,8 +200,8 @@ window.MOTORES['bup-columnas'] = (function(){
         porque = porque.replace(/ (Borrá|Dejá|Para elegir)[^.]*\./g, '').replace('Si la depositás así, es', 'Quedó como');
         if(cls === 'mal'){ tit = 'Tu voto quedó con errores'; porque += ' Ya no se puede corregir: la boleta está en la urna.'; }
       }
-      const dudosa = M.lcVerificada === false && ev.modo === 'lc' && tramos.some(function(t){ return t.choqueLc || t.refuerzo; });
-      if(dudosa) porque += '<span class="duda">La ley no detalla este caso. El simulador aplica el criterio de Mendoza y Santa Fe: se anula solo la categoría repetida.</span>';
+      const dudosa = ev.modo === 'lc' && tramos.some(function(t){ return (M.lcVerificada === false && (t.choqueLc || t.refuerzo)) || (M.lcVerificada === 'choque' && t.choqueLc); });
+      if(dudosa) porque += '<span class="duda">'+(M.lcVerificada === 'choque' ? 'La ley prevé lista completa más marcas de la misma agrupación, pero no detalla qué pasa con otra.' : 'La ley no detalla este caso.')+' El simulador aplica el criterio de Mendoza y Santa Fe: se anula solo la categoría repetida.</span>';
       const filas = tramos.map(R.fila).join('');
 
       barraEl.className = 'sobre-barra siempre est-'+(st.depositada ? 'neutro' : cls);

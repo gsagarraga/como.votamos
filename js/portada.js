@@ -132,7 +132,7 @@
   }).join('');
 
   const grupos = [
-    { mec:'partidaria', titulo:M.partidaria.nombre, demo:'partidaria-general', pendComun:'Todas usan el mismo tipo de boleta, así que comparten un <b>simulador general</b>. Lemas, sublemas y acoples relevados en Formosa, Misiones, San Juan, Santa Cruz y Tucumán (octubre de 2026).', items: prov.filter(function(j){ return j.mecanica==='partidaria'; }) },
+    { mec:'partidaria', titulo:M.partidaria.nombre, demo:'partidaria-general', pendComun:'Todas usan el mismo tipo de boleta, así que comparten un <b>simulador general</b>. Lemas, sublemas y acoples relevados en Formosa, Misiones, San Juan y Tucumán (octubre de 2026).', items: prov.filter(function(j){ return j.mecanica==='partidaria'; }) },
     { mec:'bup', titulo:M.bup.nombre, sub:[
         { titulo:'Partidos en filas, categorías en columnas', nota:'Modelo cordobés. Se lee de izquierda a derecha por partido.', items: prov.filter(function(j){ return j.mecanica==='bup' && j.modelo.orientacion==='filas'; }) },
         { titulo:'Partidos en columnas, categorías en filas', nota:'Modelo mendocino, el mismo que adoptó la Nación. Se lee de arriba abajo por partido.', items: prov.filter(function(j){ return j.mecanica==='bup' && j.modelo.orientacion==='columnas'; }) }

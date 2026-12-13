@@ -79,6 +79,15 @@ window.JURISDICCIONES = [
     notas: ['Debutó el 11/05/2025. La misma reforma derogó la Ley de Lemas.'],
     primarias: 'Sí', estado: 'proximamente', pendiente: ['Reglas de nulidad parcial']
   },
+  {
+    id: 'santa-cruz', nombre: 'Santa Cruz', region: 'Patagonia', mecanica: 'bup',
+    modelo: { orientacion: 'columnas', boletas: 1, listaCompleta: true },
+    norma: 'Código Electoral provincial (proyecto 103/26, sancionado el 26/11/2026)',
+    resumen: 'Una sola boleta: columnas por agrupación y filas por categoría, con nombre, símbolo, número, fotos y casillero de lista completa.',
+    notas: ['Rige desde 2027 para cargos provinciales, municipales y de comisiones de fomento. Reemplaza a la boleta partidaria (la ley de lemas se derogó en 2024).', 'El gobernador anunció que lo va a vetar por las PASO; a diciembre de 2026 todavía no fue promulgado.'],
+    primarias: 'Sí (veto anunciado)', estado: 'disponible',
+    pendiente: ['Promulgación o veto del gobernador', 'Texto oficial: orden de las filas y lista completa con marca de otra agrupación']
+  },
 
   /* ---------- Boleta Única Electrónica ---------- */
   {
@@ -109,7 +118,6 @@ window.JURISDICCIONES = [
   { id: 'misiones', nombre: 'Misiones', region: 'NEA', mecanica: 'partidaria', primarias: 'No' },
   { id: 'rio-negro', nombre: 'Río Negro', region: 'Patagonia', mecanica: 'partidaria', primarias: 'No' },
   { id: 'san-juan', nombre: 'San Juan', region: 'Cuyo', mecanica: 'partidaria', primarias: 'No' },
-  { id: 'santa-cruz', nombre: 'Santa Cruz', region: 'Patagonia', mecanica: 'partidaria', primarias: 'No' },
   { id: 'santiago', nombre: 'Santiago del Estero', region: 'NOA', mecanica: 'partidaria', primarias: 'No' },
   { id: 'tierra-del-fuego', nombre: 'Tierra del Fuego', region: 'Patagonia', mecanica: 'partidaria', primarias: 'No' },
   { id: 'tucuman', nombre: 'Tucumán', region: 'NOA', mecanica: 'partidaria', primarias: 'No' }
@@ -123,8 +131,7 @@ const SISTEMAS_PARTIDARIOS = {
   'formosa':   { tag:'Ley de lemas', nota:'Rige la ley de lemas: un partido (lema) presenta varias listas (sublemas) y sus votos se suman. En 2025 hubo 78 sublemas.' },
   'misiones':  { tag:'Lemas municipales', nota:'Lemas y sublemas solo para cargos municipales (intendente, concejales). Para gobernador se eliminaron en 2006.' },
   'san-juan':  { tag:'Ley de lemas (SiPAD)', nota:'Rige el SiPAD, un sistema de lemas. El gobierno impulsa derogarlo; a junio de 2026 la reforma seguía en la Legislatura.' },
-  'tucuman':   { tag:'Acoples', nota:'Rigen los acoples: varias listas de legisladores o concejales se pegan a un mismo candidato a gobernador o intendente. La reforma no avanzó y 2027 se vota con estas reglas.' },
-  'santa-cruz':{ tag:'Sin lemas desde 2024', nota:'Derogó la ley de lemas en 2024. La norma de transición venció a fines de 2025 y la nueva ley electoral todavía no se sancionó (oct. 2026).' }
+  'tucuman':   { tag:'Acoples', nota:'Rigen los acoples: varias listas de legisladores o concejales se pegan a un mismo candidato a gobernador o intendente. La reforma no avanzó y 2027 se vota con estas reglas.' }
 };
 window.JURISDICCIONES.forEach(function(j){
   if(j.mecanica !== 'partidaria') return;
@@ -397,6 +404,30 @@ window.MODELOS['santa-fe'] = {
       oferta:{ p1:{ int:{tit:'Andrés Molina'}, con:{} }, p2:{ int:{tit:'Silvina Roldán'}, con:{} }, p3:{ int:{tit:'Walter Gómez'}, con:{} }, p4:{ int:{tit:'Joaquín Bustos'}, con:{} }, p6:{ int:{tit:'Rodrigo Espeche'}, con:{} } } }
   ],
   norma:'Ley 14.478 (Código Electoral de Santa Fe, promulgada por Decreto 1844/2026). En las generales se vota con tres boletas: provincial (con lista completa), senador departamental y municipal (con lista completa). Si se marca lista completa y además otra fórmula o lista, se anula la categoría repetida. En las PASO sigue habiendo una boleta por categoría (cinco). El diseño sigue la estética de las boletas santafesinas de 2023 (fondo de color por boleta, un bloque por agrupación con casillero «Voto por»); los colores de las tres boletas nuevas son de referencia hasta que se apruebe el modelo.'
+};
+
+/* ---------- Santa Cruz · Código Electoral (sancionado 26/11/2026), debut 2027 ---------- */
+window.MODELOS['santa-cruz'] = {
+  id:'santa-cruz', mecanica:'bup-columnas',
+  titulo:'Boleta Única de Sufragio de Santa Cruz', bajada:'Santa Cruz · elección provincial y municipal desde 2027 · partidos y candidatos ficticios',
+  nivel:'Provincia de Santa Cruz', distrito:'Santa Cruz', instrumento:'Boleta Única de Sufragio',
+  aviso:'El Código Electoral se sancionó el 26/11/2026, pero el gobernador anunció que lo va a vetar por las PASO y todavía no fue promulgado. El diseño sigue lo que publicó la prensa sobre los arts. 53 a 60: falta contrastarlo con el texto oficial.',
+  listaCompleta:true, lcRegla:'repetidas', lcVerificada:'choque',
+  escenarios:[
+    { id:'general', label:'Provincial y municipal', elecciones:'Elecciones Provinciales y Municipales',
+      nota:'Una sola hoja con todas las categorías. Cada agrupación tiene una columna del mismo ancho con su nombre, símbolo, número y casillero de lista completa; abajo, sus candidatos con foto en cada categoría.',
+      categorias:[
+        { code:'gob', label:'Gobernador y Vicegobernador', corto:'Gobernador', tipo:'formula', roles:['Gobernador','Vice'] },
+        { code:'cm', label:'Representante del pueblo ante el Consejo de la Magistratura', corto:'Consejo Magistratura', tipo:'formula', roles:['Titular','Suplente'] },
+        { code:'dipd', label:'Diputados provinciales por distrito', corto:'Diputados por distrito', tipo:'lista', n:5 },
+        { code:'dipm', label:'Diputado por municipio', corto:'Diputado por municipio', tipo:'formula', roles:['Titular','Suplente'] },
+        { code:'int', label:'Intendente', corto:'Intendente', tipo:'uno', rol:'Intendente' },
+        { code:'con', label:'Concejales', corto:'Concejales', tipo:'lista', n:4 }
+      ],
+      oferta:{ p1:['gob','cm','dipd','dipm','int','con'], p2:['gob','cm','dipd','dipm','int','con'], p3:['dipd','dipm','con'], p4:['gob','cm','dipd','dipm','int','con'], p5:['gob','dipd','int','con'] }
+    }
+  ],
+  norma:'Código Electoral de Santa Cruz (proyecto 103/26, sancionado el 26/11/2026; veto anunciado). Arts. 53 a 60: una sola Boleta Única de Sufragio en columnas por agrupación y filas por categoría, con casillero de lista completa y fotos. Art. 60: se puede votar lista completa, lista completa más marcas de la misma agrupación, o categoría por categoría. Una categoría sin marca es voto en blanco; dos agrupaciones en una categoría anulan solo esa categoría (arts. 80 a 89). La lista de diputados por distrito muestra los primeros cinco.'
 };
 
 /* ---------- estado de las fichas provinciales de BUP ---------- */
