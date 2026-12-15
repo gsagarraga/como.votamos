@@ -1,5 +1,9 @@
 # Historial · ¿Cómo votamos en Argentina?
 
+## 2026-12-15 · Navegación móvil
+
+El botón Atrás permite cerrar la guía del simulador sin salir de la página.
+
 ## 2026-12-13 · Documentación de mantenimiento
 
 Base revisada en [8e2d6e9](https://github.com/gsagarraga/como.votamos/commit/8e2d6e9a278a4120104273cf28530dee150fb098). Se documentaron la estructura, las pruebas sugeridas y los pendientes. Esta entrada inicia el registro y no reconstruye versiones anteriores. Solo se modificó documentación.

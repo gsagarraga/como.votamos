@@ -13,3 +13,7 @@ js/motores/ contiene partidaria.js, bup-columnas.js, bup-filas.js y bue.js. js/f
 Probá voto en blanco, dos marcas de listas distintas, lista completa con marca adicional y reinicio. Contrastá el resumen con cada categoría en ambos criterios de lista completa.
 
 [Volver al proyecto](README.md)
+
+## Navegación móvil
+
+El bloque de navegación al final del HTML usa pushState y popstate para cerrar una capa por vez mediante sus controles. Al cambiar esos controles, revisar los selectores de layers y probar el cierre manual y con Atrás.
