@@ -1,6 +1,6 @@
 # ¿Cómo votamos en Argentina?
 
-**Sitio:** https://gsagarraga.github.io/como.votamos/
+[Abrir el proyecto](https://gsagarraga.github.io/como.votamos/) · [Más proyectos de Gonzalo Sagarraga](https://gsagarraga.github.io/)
 
 Proyecto personal con fines educativos de Gonzalo Sagarraga: busca hacer visibles las distintas formas de votar que conviven hoy en Argentina para que cualquiera pueda conocerlas, compararlas y practicarlas. Partidos y candidatos ficticios.
 
@@ -99,3 +99,12 @@ Opciones: `escenarios`, `municipios` (Salta), `listaCompletaPorNivel` (Neuquén:
 - [Guía de cambios y pruebas](AGENTS.md)
 - [Contexto para Claude](CLAUDE.md)
 - [Historial](CHANGELOG.md) y [tareas propuestas](TODO.md)
+
+
+## Vista de escritorio
+
+[![Vista de ¿Cómo votamos en Argentina?](docs/vista.webp)](https://gsagarraga.github.io/como.votamos/)
+
+## Verificación local
+
+Ejecutá `python3 tests/sitio.py` desde la raíz antes de publicar. Requiere Python 3 y Node.js.
