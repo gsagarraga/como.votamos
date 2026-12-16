@@ -1,5 +1,9 @@
 # Historial · ¿Cómo votamos en Argentina?
 
+## 2026-12-16 · Sin barra fija de estado en las boletas únicas
+
+Se quitó la barra «Tu voto» fija al pie en los simuladores de Boleta Única (motores bup-columnas y bup-filas). El estado del voto sigue en el panel «Cómo se cuenta tu voto». La barra del sobre de la boleta partidaria en pantallas angostas no cambia.
+
 ## 2026-12-16 · Presidencial por defecto
 
 El simulador nacional abre en la boleta presidencial; la legislativa queda como segunda pestaña.

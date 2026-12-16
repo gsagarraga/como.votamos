@@ -100,16 +100,6 @@
   .sim-grid.ancho .tablero .sobre-acc,
   .sim-grid.ancho .tablero .nota-norma{ grid-column:1; }
 }
-/* la barra de estado se ve siempre en este motor */
-.sobre-barra.siempre{ position:fixed; z-index:30; left:0; right:0; bottom:0; display:flex; align-items:center; gap:12px; font:inherit; font-size:.84rem; text-align:left; cursor:pointer;
-  padding:12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
-  background:var(--panel); color:var(--ink); border:0; border-top:2px solid var(--ink); }
-.sobre-barra.siempre .sb-n{ font-weight:700; }
-.sobre-barra.siempre .sb-est{ flex:1 1 auto; min-width:0; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.sobre-barra.siempre.est-bien .sb-est{ color:var(--ok-fg); }
-.sobre-barra.siempre.est-mal .sb-est{ color:var(--mal-fg); }
-.sobre-barra.siempre .sb-ir{ font-weight:600; text-decoration:underline; text-underline-offset:3px; }
-.sim-grid.ancho{ padding-bottom:96px; }
 
 /* cabecera con lista completa (Mendoza, Chubut, Entre Ríos): casillero 1 negro */
 .bc-head-lc{ background:#141414; color:#fff; box-shadow:inset 0 .3em 0 var(--pc); padding-top:.75em; gap:.45em; }

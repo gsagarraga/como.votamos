@@ -39,12 +39,10 @@ window.MOTORES['bup-columnas'] = (function(){
           '</section>'+
         '</div>'+
         '<aside class="sobre tablero" id="bc-panel" aria-live="polite"></aside>'+
-      '</div>'+
-      '<button type="button" class="sobre-barra siempre" id="bc-barra" data-acc="ir-panel"></button>';
+      '</div>';
 
     const escenaEl = el.querySelector('#bc-escena');
     const panelEl = el.querySelector('#bc-panel');
-    const barraEl = el.querySelector('#bc-barra');
     const notaEl = el.querySelector('#bc-nota');
 
     function esc(){ return M.escenarios.find(function(e){ return e.id === st.esc; }); }
@@ -204,8 +202,6 @@ window.MOTORES['bup-columnas'] = (function(){
       if(dudosa) porque += '<span class="duda">'+(M.lcVerificada === 'choque' ? 'La ley prevé lista completa más marcas de la misma agrupación, pero no detalla qué pasa con otra.' : 'La ley no detalla este caso.')+' El simulador aplica el criterio de Mendoza y Santa Fe: se anula solo la categoría repetida.</span>';
       const filas = tramos.map(R.fila).join('');
 
-      barraEl.className = 'sobre-barra siempre est-'+(st.depositada ? 'neutro' : cls);
-      barraEl.innerHTML = '<span class="sb-n">Tu voto</span><span class="sb-est">'+(st.depositada ? 'En la urna' : tit)+'</span><span class="sb-ir">Ver</span>';
 
       panelEl.className = 'sobre tablero est-'+cls+(st.depositada ? ' cerrado' : '');
       panelEl.innerHTML =
