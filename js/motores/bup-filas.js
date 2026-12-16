@@ -36,12 +36,10 @@ window.MOTORES['bup-filas'] = (function(){
           '</section>'+
         '</div>'+
         '<aside class="sobre tablero" id="bf-panel" aria-live="polite"></aside>'+
-      '</div>'+
-      '<button type="button" class="sobre-barra siempre" id="bf-barra" data-acc="ir-panel"></button>';
+      '</div>';
 
     const escenaEl = el.querySelector('#bf-escena');
     const panelEl = el.querySelector('#bf-panel');
-    const barraEl = el.querySelector('#bf-barra');
 
     function partidosDe(B){ return F.PARTIDOS.filter(function(p){ return B.oferta[p.code]; }); }
 
@@ -273,8 +271,6 @@ window.MOTORES['bup-filas'] = (function(){
         return R.unirLista(st.b[x.B.id].lc.map(function(p){ return F.partido(p).nombre; }));
       });
 
-      barraEl.className = 'sobre-barra siempre est-'+(st.depositada ? 'neutro' : cls);
-      barraEl.innerHTML = '<span class="sb-n">Tu voto</span><span class="sb-est">'+(st.depositada ? 'En la urna' : tit)+'</span><span class="sb-ir">Ver</span>';
 
       panelEl.className = 'sobre tablero est-'+cls+(st.depositada ? ' cerrado' : '');
       panelEl.innerHTML =
