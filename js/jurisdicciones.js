@@ -208,14 +208,6 @@ window.MODELOS['nacional'] = {
   aviso:'Diputados sancionó la reforma electoral el 16/12/2026 y todavía no fue promulgada. El casillero de lista completa y sus reglas siguen lo que publicó la prensa sobre el texto aprobado: falta contrastarlo con la ley publicada y con el modelo que apruebe la CNE.',
   listaCompleta:true, lcRegla:'repetidas',
   escenarios:[
-    { id:'legislativa', label:'Legislativa con Senado', elecciones:'Elecciones Nacionales · Legislativas',
-      nota:'El formato de 2025 en los distritos que renovaban senadores (Acordada CNE 40/25), con el casillero de lista completa que suma la reforma de 2026.',
-      categorias:[
-        { code:'sen', label:'Senadores Nacionales', corto:'Senadores', tipo:'lista', n:2 },
-        { code:'dip', label:'Diputados Nacionales', corto:'Diputados', tipo:'lista', n:5 }
-      ],
-      oferta:{ p1:['sen','dip'], p2:['sen','dip'], p3:['dip'], p4:['sen','dip'], p5:['sen','dip'], p6:['dip'] }
-    },
     { id:'presidencial', label:'Presidencial', elecciones:'Elecciones Nacionales · Presidenciales',
       nota:'La boleta única todavía no se usó en una presidencial y la CNE no publicó ese modelo: esta versión extiende las pautas de 2025 a las cinco categorías y agrega la lista completa.',
       categorias:[
@@ -226,6 +218,14 @@ window.MODELOS['nacional'] = {
         { code:'psn', label:'Parlamentarios del Mercosur · Distrito nacional', corto:'Parlasur nacional', tipo:'lista', n:3 }
       ],
       oferta:{ p1:['pres','sen','dip','psr','psn'], p2:['pres','sen','dip','psr','psn'], p3:['dip','psr'], p4:['pres','sen','dip','psr','psn'], p5:['pres','dip','psn'], p6:['pres','sen','dip','psr','psn'] }
+    },
+    { id:'legislativa', label:'Legislativa con Senado', elecciones:'Elecciones Nacionales · Legislativas',
+      nota:'El formato de 2025 en los distritos que renovaban senadores (Acordada CNE 40/25), con el casillero de lista completa que suma la reforma de 2026.',
+      categorias:[
+        { code:'sen', label:'Senadores Nacionales', corto:'Senadores', tipo:'lista', n:2 },
+        { code:'dip', label:'Diputados Nacionales', corto:'Diputados', tipo:'lista', n:5 }
+      ],
+      oferta:{ p1:['sen','dip'], p2:['sen','dip'], p3:['dip'], p4:['sen','dip'], p5:['sen','dip'], p6:['dip'] }
     }
   ],
   norma:'Ley 27.781 (Código Electoral Nacional, arts. 62 a 64), reforma electoral sancionada el 16/12/2026 (pendiente de promulgación) y Acordada CNE 40/25. Una categoría sin marca es voto en blanco; dos o más marcas para agrupaciones distintas en una categoría la anulan, y las demás categorías siguen valiendo. Lista completa más una marca de la misma agrupación: voto válido. Lista completa más una marca de otra agrupación: se anula solo esa categoría.'

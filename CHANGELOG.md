@@ -1,5 +1,9 @@
 # Historial · ¿Cómo votamos en Argentina?
 
+## 2026-12-16 · Presidencial por defecto
+
+El simulador nacional abre en la boleta presidencial; la legislativa queda como segunda pestaña.
+
 ## 2026-12-16 · Lista completa en la boleta nacional
 
 La reforma electoral que Diputados sancionó el 16/12/2026 (media sanción del Senado del 26/11/2026) suma el casillero de lista completa a la Boleta Única de Papel nacional. El simulador nacional pasa a `listaCompleta:true` con el criterio `repetidas`: lista completa más una marca de la misma agrupación vale; con otra agrupación se anula solo esa categoría. La ficha indica PASO suspendidas en 2027 y deja como pendientes la promulgación, el número de ley y el diseño del casillero que apruebe la CNE. Las reglas siguen la cobertura de prensa del texto aprobado (Perfil, Infobae, La Arena) y se muestran con aviso hasta contrastarlas con la ley publicada. Fecha de vigencia del pie: 16/12/2026.
