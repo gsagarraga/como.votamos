@@ -23,11 +23,12 @@ window.JURISDICCIONES = [
   {
     id: 'nacional', nombre: 'Nivel nacional', corto: 'Nación', region: 'Todo el país',
     nivel: 'nacional', mecanica: 'bup',
-    modelo: { orientacion: 'columnas', boletas: 1, listaCompleta: false },
-    norma: 'Ley 27.781 (Código Electoral Nacional, arts. 62 a 64)',
-    resumen: 'Una sola hoja: categorías en filas, agrupaciones en columnas. Sin casillero de lista completa: se marca categoría por categoría.',
-    notas: ['Se usó por primera vez en las legislativas del 26/10/2025.', 'La CNE fija un modelo base (Acordada 40/25) y cada Junta Electoral lo adapta a su distrito.'],
-    primarias: 'Sí', estado: 'disponible', pendiente: []
+    modelo: { orientacion: 'columnas', boletas: 1, listaCompleta: true },
+    norma: 'Ley 27.781 (Código Electoral Nacional, arts. 62 a 64), con la reforma electoral sancionada el 16/12/2026',
+    resumen: 'Una sola hoja: categorías en filas, agrupaciones en columnas. Desde la reforma de diciembre de 2026 tiene casillero de lista completa, y se puede seguir votando categoría por categoría.',
+    notas: ['Se usó por primera vez en las legislativas del 26/10/2025, sin lista completa.', 'La reforma (media sanción del Senado el 26/11/2026, sanción de Diputados el 16/12/2026) suma el casillero de lista completa y suspende las PASO de 2027. Falta la promulgación.', 'La CNE fija un modelo base (Acordada 40/25) y cada Junta Electoral lo adapta a su distrito.'],
+    primarias: 'No en 2027 (suspendidas)', estado: 'disponible',
+    pendiente: ['Promulgación, número de ley y texto oficial', 'Diseño del casillero de lista completa (lo define la CNE)']
   },
 
   /* ---------- Boleta Única de Papel ---------- */
@@ -198,16 +199,17 @@ window.MODELOS = {
   }
 };
 
-/* ---------- Boleta Única de Papel nacional (Ley 27.781 + Acordada CNE 40/25) ---------- */
+/* ---------- Boleta Única de Papel nacional (Ley 27.781 + reforma 16/12/2026 + Acordada CNE 40/25) ---------- */
 window.MODELOS['nacional'] = {
   id:'nacional', mecanica:'bup-columnas',
   titulo:'Boleta Única de Papel nacional', bajada:'Cargos nacionales · partidos y candidatos ficticios',
   nivel:'Nivel nacional',
   distrito:'Provincia imaginaria',
-  listaCompleta:false,
+  aviso:'Diputados sancionó la reforma electoral el 16/12/2026 y todavía no fue promulgada. El casillero de lista completa y sus reglas siguen lo que publicó la prensa sobre el texto aprobado: falta contrastarlo con la ley publicada y con el modelo que apruebe la CNE.',
+  listaCompleta:true, lcRegla:'repetidas',
   escenarios:[
     { id:'legislativa', label:'Legislativa con Senado', elecciones:'Elecciones Nacionales · Legislativas',
-      nota:'Es el formato que se usó en 2025 en los distritos que renovaban senadores. Diseño según la Acordada CNE 40/25.',
+      nota:'El formato de 2025 en los distritos que renovaban senadores (Acordada CNE 40/25), con el casillero de lista completa que suma la reforma de 2026.',
       categorias:[
         { code:'sen', label:'Senadores Nacionales', corto:'Senadores', tipo:'lista', n:2 },
         { code:'dip', label:'Diputados Nacionales', corto:'Diputados', tipo:'lista', n:5 }
@@ -215,7 +217,7 @@ window.MODELOS['nacional'] = {
       oferta:{ p1:['sen','dip'], p2:['sen','dip'], p3:['dip'], p4:['sen','dip'], p5:['sen','dip'], p6:['dip'] }
     },
     { id:'presidencial', label:'Presidencial', elecciones:'Elecciones Nacionales · Presidenciales',
-      nota:'La Ley 27.781 todavía no se usó en una presidencial y la CNE no publicó ese modelo: esta versión extiende las pautas de 2025 a las cinco categorías.',
+      nota:'La boleta única todavía no se usó en una presidencial y la CNE no publicó ese modelo: esta versión extiende las pautas de 2025 a las cinco categorías y agrega la lista completa.',
       categorias:[
         { code:'pres', label:'Presidente y Vicepresidente', corto:'Presidente', tipo:'formula', roles:['Presidente','Vice'] },
         { code:'sen', label:'Senadores Nacionales', corto:'Senadores', tipo:'lista', n:2 },
@@ -226,7 +228,7 @@ window.MODELOS['nacional'] = {
       oferta:{ p1:['pres','sen','dip','psr','psn'], p2:['pres','sen','dip','psr','psn'], p3:['dip','psr'], p4:['pres','sen','dip','psr','psn'], p5:['pres','dip','psn'], p6:['pres','sen','dip','psr','psn'] }
     }
   ],
-  norma:'Ley 27.781 (Código Electoral Nacional, arts. 62 a 64) y Acordada CNE 40/25. Una categoría sin marca es voto en blanco; dos o más marcas para agrupaciones distintas en una categoría la anulan, y las demás categorías siguen valiendo.'
+  norma:'Ley 27.781 (Código Electoral Nacional, arts. 62 a 64), reforma electoral sancionada el 16/12/2026 (pendiente de promulgación) y Acordada CNE 40/25. Una categoría sin marca es voto en blanco; dos o más marcas para agrupaciones distintas en una categoría la anulan, y las demás categorías siguen valiendo. Lista completa más una marca de la misma agrupación: voto válido. Lista completa más una marca de otra agrupación: se anula solo esa categoría.'
 };
 
 /* ---------- Córdoba: Boleta Única de Sufragio (migrada del simulador original) ---------- */
