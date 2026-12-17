@@ -256,8 +256,14 @@ window.MOTORES['bup-columnas'] = (function(){
   }
 
   return {
-    pasos: function(M){ return ['La autoridad de mesa te da la boleta firmada al dorso.', M.listaCompleta ? 'Marcá lista completa o una opción por categoría.' : 'Marcá una opción por categoría, dentro del recuadro.', 'Doblala por los pliegues y metela en la urna. No hay sobre.']; },
-    avisos: function(M){ return [
+    pasos: function(M){ return ['La autoridad de mesa te da la boleta firmada al dorso.', M.lcRegla === 'porCategoria' ? 'Podés marcar lista completa y elegir otra agrupación en una o más categorías.' : M.listaCompleta ? 'Marcá lista completa o una opción por categoría.' : 'Marcá una opción por categoría, dentro del recuadro.', 'Doblala por los pliegues y metela en la urna. No hay sobre.']; },
+    avisos: function(M){
+      if(M.lcRegla === 'porCategoria') return [
+        'Si combinás lista completa con una marca individual, en esa categoría cuenta la marca individual.',
+        'Dos agrupaciones marcadas por separado en la misma categoría anulan solo esa categoría.',
+        'Sin marca individual, cuenta la lista completa si presenta candidaturas. Si ninguna opción cubre la categoría, queda en blanco.'
+      ];
+      return [
       'Dos marcas en la misma categoría anulan esa categoría.',
       !M.listaCompleta ? 'No hay casillero de lista completa: se vota categoría por categoría.'
         : (M.lcRegla || 'repetidas') === 'prevalece' ? 'Si marcás lista completa, las marcas sueltas no cuentan.'
