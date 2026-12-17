@@ -80,3 +80,5 @@ for data in (ROOT / 'data').glob('*.json'):
 test = ROOT / 'tests' / 'verificar.py'
 if test.is_file():
     subprocess.run([sys.executable, str(test)], cwd=ROOT, check=True)
+
+subprocess.run(['node', str(ROOT / 'tests' / 'entre-rios.js')], check=True)

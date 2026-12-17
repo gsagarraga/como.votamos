@@ -67,10 +67,10 @@ window.JURISDICCIONES = [
   {
     id: 'entre-rios', nombre: 'Entre Ríos', region: 'Centro/Pampeana', mecanica: 'bup',
     modelo: { orientacion: 'columnas', boletas: 1, listaCompleta: true },
-    norma: 'Reforma del Código Electoral provincial (diciembre de 2024)',
-    resumen: 'Boleta integrada de inspiración mendocina, con candidatos con foto y opción de lista completa.',
+    norma: 'Ley 11.190 (Código Electoral de Entre Ríos), arts. 166 a 168',
+    resumen: 'Podés marcar lista completa y elegir otra agrupación en una o más categorías. En cada una cuenta tu elección individual.',
     notas: ['Debuta en las elecciones provinciales de 2027; contempla PASO.'],
-    primarias: 'Sí', estado: 'proximamente', pendiente: ['Número de ley y artículos', 'Diseño final aprobado']
+    primarias: 'Sí', estado: 'proximamente', pendiente: []
   },
   {
     id: 'san-luis', nombre: 'San Luis', region: 'Cuyo', mecanica: 'bup',
@@ -325,10 +325,10 @@ window.MODELOS['entre-rios'] = {
   id:'entre-rios', mecanica:'bup-columnas',
   titulo:'Boleta Única de Papel de Entre Ríos', bajada:'Entre Ríos · partidos y candidatos ficticios',
   nivel:'Provincia de Entre Ríos', distrito:'Entre Ríos',
-  listaCompleta:true, lcRegla:'repetidas', lcVerificada:false,
+  listaCompleta:true, lcRegla:'porCategoria', lcVerificada:true,
   escenarios:[
     { id:'general', label:'Elección general 2027', elecciones:'Elecciones Provinciales y Municipales 2027',
-      nota:'Boleta integrada de inspiración mendocina: columnas por agrupación, filas por categoría y casillero de lista completa en el primer tramo. Debuta en 2027.',
+      nota:'Modelo ilustrativo con columnas por agrupación, filas por categoría y casillero de lista completa en el primer tramo.',
       categorias:[
         { code:'gob', label:'Gobernador y Vicegobernador', corto:'Gobernador', tipo:'formula', roles:['Gobernador','Vice'] },
         { code:'sen', label:'Senador departamental', corto:'Senador', tipo:'formula', roles:['Titular','Suplente'] },
@@ -339,7 +339,7 @@ window.MODELOS['entre-rios'] = {
       oferta:{ p1:['gob','sen','dip','int','con'], p2:['gob','sen','dip','int','con'], p4:['gob','sen','dip','int','con'], p5:['dip','int','con'], p6:['gob','sen','dip','int','con'] }
     }
   ],
-  norma:'Reforma del Código Electoral de Entre Ríos (sancionada el 27/12/2024). La descripción del diseño sale de la cobertura de prensa; falta contrastar con el texto de la ley el detalle de fotos, el orden de filas y qué pasa con lista completa más marcas sueltas (el simulador aplica el criterio de Mendoza).'
+  norma:'<a href="https://www.entrerios.gov.ar/boletin/calendario/Boletin/2025/Febrero/07-02-25.pdf#page=49" target="_blank" rel="noopener noreferrer">Ley 11.190 de Entre Ríos, arts. 166 a 168</a>. Si marcás lista completa y elegís otra agrupación en una categoría, en esa categoría cuenta tu elección específica. La lista completa sigue valiendo en las demás donde presenta candidaturas.'
 };
 
 /* ---------- San Luis · Ley XI-1149-2024 ---------- */
@@ -444,7 +444,7 @@ window.MODELOS['santa-cruz'] = {
   ch.modelo.listaCompleta = true; ch.estado = 'disponible'; ch.pendiente = ['Qué pasa con lista completa más marcas sueltas'];
   ch.resumen = 'Columnas por agrupación y filas por categoría. La primera fila es negra, con lista completa y la foto del candidato a Gobernador.';
   const er = ficha('entre-rios');
-  er.estado = 'disponible'; er.pendiente = ['Número de ley y texto final del diseño', 'Qué pasa con lista completa más marcas sueltas'];
+  er.estado = 'disponible';
   const sf = ficha('santa-fe');
   sf.estado = 'disponible'; sf.pendiente = [];
 })();

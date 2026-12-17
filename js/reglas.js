@@ -28,7 +28,9 @@ window.Reglas = {
 };
 
 /* ---------------------------------------------------------------------
-   Lista completa + marcas por categoría. Dos criterios vigentes:
+   Lista completa + marcas por categoría. Criterios del simulador:
+     'porCategoria' (Entre Ríos, Ley 11.190, arts. 166 y 167): cuando hay
+                    marcas individuales se computan para esa categoría.
      'prevalece'  (Córdoba)  la lista completa manda; las marcas sueltas
                              no valen.
      'repetidas'  (Mendoza, Santa Fe) se anula solo la categoría donde la
@@ -42,6 +44,14 @@ window.Reglas.calificar = function(cats, marcas, lc, presenta, regla){
   if(!lc || lc.length === 0) return { modo:'cat', tramos:R.evaluarTramos(cats, marcas) };
   if(lc.length > 1) return { modo:'lc-multi', tramos:cats.map(function(c){ return { cat:c, estado:'nulo', partidos:lc.slice(), porLc:true }; }) };
   const P = lc[0];
+  if(regla === 'porCategoria'){
+    const tramos = R.evaluarTramos(cats, marcas).map(function(t){
+      if(t.estado !== 'blanco') return t;
+      if(!presenta(P, t.cat.code)) return { cat:t.cat, estado:'blanco', sinOferta:true };
+      return { cat:t.cat, estado:'valido', partido:P, porLc:true };
+    });
+    return { modo:'lc', regla:regla, partido:P, tramos:tramos };
+  }
   return { modo:'lc', partido:P, tramos:cats.map(function(c){
     const m = marcas[c.code] || [];
     if(!presenta(P, c.code)){
@@ -70,6 +80,19 @@ window.Reglas.veredicto = function(ev, opciones){
   const nulos = tramos.filter(function(t){ return t.estado === 'nulo' && !t.choqueLc; });
   if(!opciones.hayMarca) return { cls:'neutro', tit:'Todavía no marcaste nada', txt:'Si la depositás así, es <b>voto en blanco</b> en '+(tramos.length === 1 ? w.unica+' '+w.s : w.las+' '+tramos.length+' '+w.p)+': vale, pero no suma a ninguna agrupación.' };
   if(ev.modo === 'lc-multi') return { cls:'mal', tit:'Se anula toda la boleta', txt:'Marcaste <b>más de una lista completa</b>. Cada una vale para '+w.todas+' '+w.p+', así que '+(masc ? 'todos' : 'todas')+' quedan con dos opciones y se anulan. Dejá una sola.' };
+  if(ev.regla === 'porCategoria'){
+    const individuales = tramos.filter(t => t.estado === 'valido' && !t.porLc);
+    const partes = [];
+    if(nulos.length) partes.push('En <b>'+nombres(nulos)+'</b> marcaste más de una agrupación para la misma categoría. El voto es nulo en '+(nulos.length === 1 ? 'esa categoría.' : 'esas categorías.'));
+    if(individuales.length) partes.push('En <b>'+nombres(individuales)+'</b> cuenta la opción que marcaste por separado.');
+    if(tramos.some(t => t.porLc)) partes.push('La <b>lista completa</b> cuenta en las categorías sin marca individual donde presenta candidaturas.');
+    if(res.blanco) partes.push('En <b>'+nombres(tramos.filter(t => t.sinOferta))+'</b> el voto queda en blanco porque la lista no presenta candidaturas y no marcaste otra opción.');
+    if(nulos.length) partes.push('Dejá una sola marca por categoría.');
+    const cruzado = new Set(tramos.filter(t => t.estado === 'valido').map(t => t.partido)).size > 1;
+    const tit = nulos.length ? (nulos.length === 1 ? 'Una categoría se anula' : nulos.length+' categorías se anulan')
+      : cruzado ? 'Voto cruzado válido' : 'Tu voto vale';
+    return { cls:nulos.length ? 'mal' : 'bien', tit:tit, txt:partes.join(' ') };
+  }
   if(ignor.length) return { cls:'mal', tit:'Hay marcas que no cuentan', txt:'Marcaste <b>lista completa</b> y además elegiste por separado en <b>'+nombres(ignor)+'</b>. Esas marcas no valen: con lista completa '+w.todas+' '+w.p+' van a la misma agrupación. Para elegir '+w.s+' por '+w.s+', no marques lista completa.' };
   let cls = 'bien', tit = 'Tu voto vale', txt;
   if(choque.length || nulos.length){
