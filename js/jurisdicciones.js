@@ -69,8 +69,8 @@ window.JURISDICCIONES = [
     modelo: { orientacion: 'columnas', boletas: 1, listaCompleta: true },
     norma: 'Ley 11.190 (Código Electoral de Entre Ríos), arts. 166 a 168',
     resumen: 'Podés marcar lista completa y elegir otra agrupación en una o más categorías. En cada una cuenta tu elección individual.',
-    notas: ['Debuta en las elecciones provinciales de 2027; contempla PASO.'],
-    primarias: 'Sí', estado: 'proximamente', pendiente: []
+    notas: ['Debuta en las elecciones provinciales de 2027.', 'Las PASO provinciales quedaron suspendidas para 2027 (sanción definitiva de Diputados, diciembre de 2026): cada partido define sus candidaturas con sus propios mecanismos.'],
+    primarias: 'Suspendidas en 2027', estado: 'proximamente', pendiente: ['Número de ley y promulgación de la suspensión de las PASO 2027']
   },
   {
     id: 'san-luis', nombre: 'San Luis', region: 'Cuyo', mecanica: 'bup',
@@ -88,6 +88,15 @@ window.JURISDICCIONES = [
     notas: ['Rige desde 2027 para cargos provinciales, municipales y de comisiones de fomento. Reemplaza a la boleta partidaria (la ley de lemas se derogó en 2024).', 'El gobernador anunció que lo va a vetar por las PASO; a diciembre de 2026 todavía no fue promulgado.'],
     primarias: 'Sí (veto anunciado)', estado: 'disponible',
     pendiente: ['Promulgación o veto del gobernador', 'Texto oficial: orden de las filas y lista completa con marca de otra agrupación']
+  },
+  {
+    id: 'san-juan', nombre: 'San Juan', region: 'Cuyo', mecanica: 'bup',
+    modelo: { orientacion: 'filas', boletas: 2, listaCompleta: null },
+    norma: 'Código Electoral provincial ELIGE (sancionado el 17/12/2026, pendiente de promulgación)',
+    resumen: 'Boleta Única de Papel con partidos en filas y categorías en columnas. Si la elección provincial y la municipal coinciden, se vota con dos boletas: una provincial y otra municipal.',
+    notas: ['Rige desde 2027 para cargos provinciales y municipales. Reemplaza a la boleta partidaria.', 'El mismo código deroga el SiPAD (ley de lemas) y prohíbe las colectoras. No hay primarias: cada partido hace sus internas con sus propios recursos.'],
+    primarias: 'No', estado: 'proximamente',
+    pendiente: ['Promulgación, número de ley y texto oficial', 'Si tiene casillero de lista completa', 'Reglas de nulidad']
   },
 
   /* ---------- Boleta Única Electrónica ---------- */
@@ -110,7 +119,7 @@ window.JURISDICCIONES = [
   /* ---------- Boleta partidaria ---------- */
   { id: 'buenos-aires', nombre: 'Buenos Aires', region: 'Centro/Pampeana', mecanica: 'partidaria', primarias: 'Sí' },
   { id: 'catamarca', nombre: 'Catamarca', region: 'NOA', mecanica: 'partidaria', primarias: 'Sí' },
-  { id: 'chaco', nombre: 'Chaco', region: 'NEA', mecanica: 'partidaria', primarias: 'Sí' },
+  { id: 'chaco', nombre: 'Chaco', region: 'NEA', mecanica: 'partidaria', primarias: 'Suspendidas en 2027' },
   { id: 'corrientes', nombre: 'Corrientes', region: 'NEA', mecanica: 'partidaria', primarias: 'No' },
   { id: 'formosa', nombre: 'Formosa', region: 'NEA', mecanica: 'partidaria', primarias: 'No' },
   { id: 'jujuy', nombre: 'Jujuy', region: 'NOA', mecanica: 'partidaria', primarias: 'No' },
@@ -118,7 +127,6 @@ window.JURISDICCIONES = [
   { id: 'la-rioja', nombre: 'La Rioja', region: 'Cuyo', mecanica: 'partidaria', primarias: 'No' },
   { id: 'misiones', nombre: 'Misiones', region: 'NEA', mecanica: 'partidaria', primarias: 'No' },
   { id: 'rio-negro', nombre: 'Río Negro', region: 'Patagonia', mecanica: 'partidaria', primarias: 'No' },
-  { id: 'san-juan', nombre: 'San Juan', region: 'Cuyo', mecanica: 'partidaria', primarias: 'No' },
   { id: 'santiago', nombre: 'Santiago del Estero', region: 'NOA', mecanica: 'partidaria', primarias: 'No' },
   { id: 'tierra-del-fuego', nombre: 'Tierra del Fuego', region: 'Patagonia', mecanica: 'partidaria', primarias: 'No' },
   { id: 'tucuman', nombre: 'Tucumán', region: 'NOA', mecanica: 'partidaria', primarias: 'No' }
@@ -131,7 +139,6 @@ window.JURISDICCIONES = [
 const SISTEMAS_PARTIDARIOS = {
   'formosa':   { tag:'Ley de lemas', nota:'Rige la ley de lemas: un partido (lema) presenta varias listas (sublemas) y sus votos se suman. En 2025 hubo 78 sublemas.' },
   'misiones':  { tag:'Lemas municipales', nota:'Lemas y sublemas solo para cargos municipales (intendente, concejales). Para gobernador se eliminaron en 2006.' },
-  'san-juan':  { tag:'Ley de lemas (SiPAD)', nota:'Rige el SiPAD, un sistema de lemas. El gobierno impulsa derogarlo; a junio de 2026 la reforma seguía en la Legislatura.' },
   'tucuman':   { tag:'Acoples', nota:'Rigen los acoples: varias listas de legisladores o concejales se pegan a un mismo candidato a gobernador o intendente. La reforma no avanzó y 2027 se vota con estas reglas.' }
 };
 window.JURISDICCIONES.forEach(function(j){
