@@ -87,7 +87,7 @@ window.JURISDICCIONES = [
     resumen: 'Una sola boleta: columnas por agrupación y filas por categoría, con nombre, símbolo, número, fotos y casillero de lista completa.',
     notas: ['Rige desde 2027 para cargos provinciales, municipales y de comisiones de fomento. Reemplaza a la boleta partidaria (la ley de lemas se derogó en 2024).', 'El Decreto 1309/2026 (22/12/2026) promulgó el Código con veto parcial: quedaron afuera las PASO y el debate obligatorio. La boleta única sigue en pie. La Legislatura puede insistir con dos tercios de los votos; si lo hace, vuelven las PASO.'],
     primarias: 'No', estado: 'disponible',
-    pendiente: ['Si la Legislatura insiste con las PASO (según la prensa, tiene plazo hasta el 21/01/2027)', 'Texto oficial: orden de las filas y lista completa con marca de otra agrupación']
+    pendiente: ['Si la Legislatura insiste con las PASO (según la prensa, tiene plazo hasta el 21/01/2027)', 'Lista completa con marca de otra agrupación: el art. 60 no lo aclara']
   },
   {
     id: 'san-juan', nombre: 'San Juan', region: 'Cuyo', mecanica: 'bup',
@@ -420,7 +420,7 @@ window.MODELOS['santa-cruz'] = {
   id:'santa-cruz', mecanica:'bup-columnas',
   titulo:'Boleta Única de Sufragio de Santa Cruz', bajada:'Santa Cruz · elección provincial y municipal desde 2027 · partidos y candidatos ficticios',
   nivel:'Provincia de Santa Cruz', distrito:'Santa Cruz', instrumento:'Boleta Única de Sufragio',
-  aviso:'El Código Electoral (Ley 4044) se promulgó el 22/12/2026 sin las PASO ni el debate obligatorio, vetados por el Decreto 1309/2026. La Legislatura todavía puede insistir con dos tercios de los votos. El diseño sigue lo que publicó la prensa sobre los arts. 53 a 60: falta contrastarlo con el texto oficial.',
+  aviso:'El Código Electoral (Ley 4044) se promulgó el 22/12/2026 sin las PASO ni el debate obligatorio, vetados por el Decreto 1309/2026. La Legislatura todavía puede insistir con dos tercios de los votos. El diseño sigue los arts. 53 a 60; falta que el Tribunal Electoral Permanente apruebe el modelo definitivo.',
   listaCompleta:true, lcRegla:'repetidas', lcVerificada:'choque',
   escenarios:[
     { id:'general', label:'Provincial y municipal', elecciones:'Elecciones Provinciales y Municipales',
@@ -428,7 +428,7 @@ window.MODELOS['santa-cruz'] = {
       categorias:[
         { code:'gob', label:'Gobernador y Vicegobernador', corto:'Gobernador', tipo:'formula', roles:['Gobernador','Vice'] },
         { code:'cm', label:'Representante del pueblo ante el Consejo de la Magistratura', corto:'Consejo Magistratura', tipo:'formula', roles:['Titular','Suplente'] },
-        { code:'dipd', label:'Diputados provinciales por distrito', corto:'Diputados por distrito', tipo:'lista', n:5 },
+        { code:'dipd', label:'Diputados provinciales por distrito', corto:'Diputados por distrito', tipo:'lista', n:6 },
         { code:'dipm', label:'Diputado por municipio', corto:'Diputado por municipio', tipo:'formula', roles:['Titular','Suplente'] },
         { code:'int', label:'Intendente', corto:'Intendente', tipo:'uno', rol:'Intendente' },
         { code:'con', label:'Concejales', corto:'Concejales', tipo:'lista', n:4 }
@@ -436,7 +436,7 @@ window.MODELOS['santa-cruz'] = {
       oferta:{ p1:['gob','cm','dipd','dipm','int','con'], p2:['gob','cm','dipd','dipm','int','con'], p3:['dipd','dipm','con'], p4:['gob','cm','dipd','dipm','int','con'], p5:['gob','dipd','int','con'] }
     }
   ],
-  norma:'Ley 4044 (Código Electoral de Santa Cruz, sancionada el 26/11/2026 y promulgada parcialmente por Decreto 1309/2026). Arts. 53 a 60: una sola Boleta Única de Sufragio en columnas por agrupación y filas por categoría, con casillero de lista completa y fotos. Art. 60: se puede votar lista completa, lista completa más marcas de la misma agrupación, o categoría por categoría. Una categoría sin marca es voto en blanco; dos agrupaciones en una categoría anulan solo esa categoría (arts. 80 a 89). La lista de diputados por distrito muestra los primeros cinco.'
+  norma:'Ley 4044 (Código Electoral de Santa Cruz, sancionada el 26/11/2026 y promulgada parcialmente por Decreto 1309/2026). Arts. 53 a 60: una sola Boleta Única de Sufragio en columnas por agrupación y filas por categoría, con casillero de lista completa y fotos. Art. 60: se puede votar lista completa, lista completa más marcas de la misma agrupación, o categoría por categoría. Una categoría sin marca es voto en blanco; dos agrupaciones en una categoría anulan solo esa categoría (art. 81). La lista de diputados por distrito muestra los primeros seis, el mínimo que exige el art. 54.'
 };
 
 /* ---------- estado de las fichas provinciales de BUP ---------- */
