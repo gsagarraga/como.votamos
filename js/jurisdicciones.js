@@ -53,8 +53,8 @@ window.JURISDICCIONES = [
     modelo: { orientacion: 'columnas', boletas: 1, listaCompleta: true },
     norma: 'Ley provincial de Boleta Única de Papel',
     resumen: 'El modelo que tomó la Nación: categorías en filas, agrupaciones en columnas, pero con lista completa.',
-    notas: ['Debutó en 2023.', 'Si la elección coincide con la nacional se vota con doble urna: una boleta nacional y otra provincial.'],
-    primarias: 'Sí', estado: 'proximamente', pendiente: ['Número de ley y artículos', 'Reglas de nulidad parcial']
+    notas: ['Debutó en 2023.', 'Si la elección coincide con la nacional se vota con doble urna: una boleta nacional y otra provincial.', 'Las PASO provinciales y municipales quedaron suspendidas para 2027 (media sanción del Senado el 22/12/2026, sanción de Diputados el 23/12/2026): cada partido define sus candidaturas según su carta orgánica.', 'La misma ley agranda el casillero «Voto Lista Completa» (fondo blanco y borde resaltado) y aclara que una marca que se sale del casillero vale si se entiende la intención del elector.'],
+    primarias: 'Suspendidas en 2027', estado: 'proximamente', pendiente: ['Número de ley y artículos', 'Reglas de nulidad parcial']
   },
   {
     id: 'chubut', nombre: 'Chubut', region: 'Patagonia', mecanica: 'bup',
@@ -301,7 +301,7 @@ window.MODELOS['mendoza'] = {
       oferta:{ p1:['sen','dip','con'], p2:['sen','dip','con'], p3:['dip','con'], p4:['sen','dip','con'], p6:['sen','dip'] }
     }
   ],
-  norma:'Ley 9.375 (arts. 17 bis, 46 bis, 46 ter y 46 quater de la Ley 2.551). Lista completa más marcas de otra agrupación: se anula solo la categoría repetida (art. 46 ter, inc. a). Lista completa más marcas de la misma agrupación: voto válido (manual de autoridades de mesa 2025). Sin marcas: voto en blanco.'
+  norma:'Ley 9.375 (arts. 17 bis, 46 bis, 46 ter y 46 quater de la Ley 2.551). Lista completa más marcas de otra agrupación: se anula solo la categoría repetida (art. 46 ter, inc. a). Lista completa más marcas de la misma agrupación: voto válido (manual de autoridades de mesa 2025). Sin marcas: voto en blanco. La reforma sancionada el 23/12/2026 (pendiente de promulgación) agranda el casillero de lista completa y valida la marca que se sale del casillero si se entiende la intención del elector; el diseño de este simulador sigue siendo el de 2023 y 2025.'
 };
 
 /* ---------- Chubut · Ley XII Nº 21 (Código Electoral, 2024) ---------- */
@@ -446,7 +446,7 @@ window.MODELOS['santa-cruz'] = {
   sl.modelo.listaCompleta = true; sl.estado = 'disponible'; sl.pendiente = ['Reglas de nulidad (la ley de BUP no las trae)'];
   sl.resumen = 'Boleta tabular: una fila por agrupación, con número de lista y opción de lista completa. Las columnas cambian según las categorías de cada municipio.';
   const md = ficha('mendoza');
-  md.norma = 'Ley 9.375 (modifica la Ley 2.551)'; md.estado = 'disponible'; md.pendiente = [];
+  md.norma = 'Ley 9.375 (modifica la Ley 2.551)'; md.estado = 'disponible'; md.pendiente = ['Número de ley y promulgación de la suspensión de las PASO 2027 y de los cambios en la boleta', 'Nuevo diseño del casillero de lista completa'];
   const ch = ficha('chubut');
   ch.modelo.listaCompleta = true; ch.estado = 'disponible'; ch.pendiente = ['Qué pasa con lista completa más marcas sueltas'];
   ch.resumen = 'Columnas por agrupación y filas por categoría. La primera fila es negra, con lista completa y la foto del candidato a Gobernador.';
