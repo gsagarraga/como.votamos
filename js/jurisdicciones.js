@@ -69,8 +69,8 @@ window.JURISDICCIONES = [
     modelo: { orientacion: 'columnas', boletas: 1, listaCompleta: true },
     norma: 'Ley 11.190 (Código Electoral de Entre Ríos), arts. 166 a 168',
     resumen: 'Podés marcar lista completa y elegir otra agrupación en una o más categorías. En cada una cuenta tu elección individual.',
-    notas: ['Debuta en las elecciones provinciales de 2027.', 'Las PASO provinciales quedaron suspendidas para 2027 (sanción definitiva de Diputados, diciembre de 2026): cada partido define sus candidaturas con sus propios mecanismos.'],
-    primarias: 'Suspendidas en 2027', estado: 'proximamente', pendiente: ['Número de ley y promulgación de la suspensión de las PASO 2027']
+    notas: ['Debuta en las elecciones provinciales de 2027.', 'La Ley 11.364 (sancionada el 17/12/2026, promulgada el 22/12/2026 y publicada en el Boletín Oficial el 29/12/2026) suspende solo para 2027 las PASO provinciales, municipales, comunales y de juntas de gobierno: cada partido o alianza define sus candidaturas según su carta orgánica.'],
+    primarias: 'Suspendidas en 2027', estado: 'proximamente', pendiente: []
   },
   {
     id: 'san-luis', nombre: 'San Luis', region: 'Cuyo', mecanica: 'bup',
